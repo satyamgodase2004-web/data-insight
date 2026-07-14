@@ -7,6 +7,7 @@ import type {
   DataRow,
   ParsedDataset,
 } from "./types";
+import { computeNumericStats } from "./analysis";
 
 const isMissing = (v: CellValue): boolean =>
   v === null || v === undefined || (typeof v === "string" && v.trim() === "");
@@ -108,6 +109,15 @@ function buildDataset(
       missing,
       unique: new Set(present.map((v) => String(v))).size,
     };
+
+    if (type === "numeric") {
+      const numbers = present.filter(
+        (v): v is number => typeof v === "number" && Number.isFinite(v),
+      );
+      if (numbers.length > 0) {
+        meta.stats = computeNumericStats(numbers, missing);
+      }
+    }
 
     if (type === "categorical" || type === "boolean" || type === "datetime") {
       const counts = new Map<string, number>();

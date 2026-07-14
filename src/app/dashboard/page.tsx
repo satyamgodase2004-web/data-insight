@@ -46,6 +46,7 @@ export default function DashboardPage() {
               </p>
             </div>
             <Button
+              nativeButton={false}
               render={
                 <Link href="/upload">
                   <UploadCloudIcon />
@@ -73,6 +74,7 @@ export default function DashboardPage() {
         </div>
         <Button
           variant="outline"
+          nativeButton={false}
           render={
             <Link href="/upload" onClick={() => clear()}>
               <RotateCcwIcon />

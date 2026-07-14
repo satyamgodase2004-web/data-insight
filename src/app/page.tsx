@@ -82,6 +82,7 @@ export default function Home() {
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Button
+            nativeButton={false}
             render={
               <Link href="/upload">
                 Upload a file
@@ -93,6 +94,7 @@ export default function Home() {
           <Button
             variant="outline"
             size="lg"
+            nativeButton={false}
             render={<Link href="/dashboard">View dashboard</Link>}
           />
         </div>
